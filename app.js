@@ -8,9 +8,11 @@ const http = require('http'); //Importation du module HTTP pour créer un serveu
 
 require('dotenv').config(); //Importation du module dotenv pour charger les variables d'environnement depuis le fichier .env  
 
+const { connectToMongoDB } = require('./config/mongo.connection'); //Importation de la fonction de connexion à MongoDB
+
 //Imporation des routes
 var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
+var usersRouter = require('./routes/users.routes');
 
 //Création de l'application
 var app = express();
@@ -27,7 +29,7 @@ app.use(express.static(path.join(__dirname, 'public'))); //Middlware pour servir
 
 //Définition des routes
 app.use('/', indexRouter);
-app.use('/users', usersRouter);
+app.use('/users.routes', usersRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
@@ -49,5 +51,6 @@ module.exports = app;
 const serveur = http.createServer(app); //Création du serveur HTTP avec l'application Express
 
 serveur.listen(3000, () => { //Le serveur écoute sur le port 3000
+  connectToMongoDB(); //Connexion à MongoDB
   console.log('Serveur démarré sur le port 3000');
 }); 
